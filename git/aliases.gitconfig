@@ -1,0 +1,30 @@
+[alias]
+    ap = add -p
+    bd = branch -D
+    bm = branch -m
+    ca = commit --amend
+    cb = checkout -b
+    cm = commit -m
+    co = checkout
+    cod = checkout develop
+    com = checkout master
+    cp = cherry-pick
+    cs = !git stash --include-untracked && git checkout $1 && git stash pop
+    csb = !git stash --include-untracked && git checkout -b $1 && git stash pop
+    dt = !git diff-tree --no-commit-id --name-only -r $1
+    gph = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(auto,bold blue)%h%C(auto,reset) - %C(auto,bold green)(%ar)%C(auto,reset) %C(auto,white)%s%C(auto,reset) %C(auto,dim white) - %an%C(auto)%C(auto)%d%C(auto)' --all
+    lg = log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative
+    maj = !git com && git pull && git co $1 && echo $1 && git rebase master
+    majdev = !git cod && git pull && git co $1 && echo $1 && git rebase develop
+    mkj = !git cb $1 && git ap && git cm $1 && echo $1 && git maj $1
+    pf = push -f
+    pu = !git rev-parse --abbrev-ref HEAD | xargs git push -u origin
+    rb = !git fetch origin master:master && git rebase master
+    rc = rebase --continue
+    ri = rebase -i
+    rp = !git clone $1 && touch README.md && git add README.md && git cm add README && git push -u origin master
+    sa = stash apply
+    sh = stash save --include-untracked
+    sl = stash list
+    sp = stash pop
+    st = status
